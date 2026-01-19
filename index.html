@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Share Flex Message Ready</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #eef2ff;
+        }
+        .msg {
+            display: none;
+            padding: 20px 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-size: 18px;
+            text-align: center;
+            color: #333;
+        }
+        #errorMsg { 
+            color: #d9534f;
+            word-break: break-word;
+            max-width: 80vw;
+        }
+    </style>
+</head>
+<body>
+    <div class="msg" id="loadingMsg">⏳ กำลังเริ่มต้น LIFF และเตรียมการแชร์...</div>
+    <div class="msg" id="successMsg">✅ แชร์ให้เพื่อน ๆ สำเร็จแล้ว</div>
+    <div class="msg" id="errorMsg">❌ เกิดข้อผิดพลาดในการแชร์</div> 
+
+    <script>
+        // กำหนด Flex Message
+        const flexMessage = {
+            type: "flex",
+            altText: "📚 แนะนำหนังสือน่าอ่าน โดย นตท.ชั้นปีที่ 2",
+            contents: {
+                "type": "carousel",
+                "contents": [
+                    {
+                        "type": "bubble",
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "image",
+                                    "url": "https://img5.pic.in.th/file/secure-sv1/-f1948feac53fe42b.jpg",
+                                    "size": "full",
+                                    "animated": true,
+                                    "aspectMode": "cover",
+                                    "aspectRatio": "2.3:3"
+                                },
+                                {
+                                    "type": "button",
+                                    "action": {
+                                        "type": "uri",
+                                        "uri": "https://liff.line.me/2008925123-AA3KhR90",
+                                        "label": "ดูรายละเอียด"
+                                    },
+                                    "position": "absolute",
+                                    "offsetTop": "70%",
+                                    "offsetEnd": "25%",
+                                    "offsetStart": "25%",
+                                    "offsetBottom": "18%"
+                                }
+                            ],
+                            "paddingAll": "none"
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://img2.pic.in.th/8E1F48C35552DDB3D2C4D19C9499AE0C14BC243C.jpeg",
+                            "size": "full",
+                            "aspectMode": "cover",
+                            "aspectRatio": "2.9:3",
+                            "animated": true,
+                            "action": {
+                                "type": "uri",
+                                "uri": "https://youtube.com/shorts/mgTKbLEOdLM?si=NbQ__tb4lnJdXeKP"
+                            }
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#9370DB",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "ศาสตร์และศิลปะของผู้นำ : ที่ครองใจทุกคน",
+                                    "weight": "bold",
+                                    "size": "md",
+                                    "color": "#4A148C",
+                                    "wrap": true
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำโดย : นตท.ภัทรชัย ใจห้าว",
+                                    "size": "sm",
+                                    "color": "#6A1B9A",
+                                    "wrap": true
+                                }
+                            ],
+                            "action": {
+                                "type": "uri",
+                                "uri": "https://youtube.com/shorts/mgTKbLEOdLM?si=93q6sMz5y2X7OQc6"
+                            }
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://img2.pic.in.th/imagef39d68ed71e0a7bb.png",
+                            "size": "full",
+                            "aspectMode": "cover",
+                            "aspectRatio": "2.9:3",
+                            "animated": true
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#9370DB",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "10 เคล็ดลับ ความสุขและความรัก",
+                                    "weight": "bold",
+                                    "size": "md",
+                                    "color": "#4A148C",
+                                    "wrap": true
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำโดย : นตท.ปภาวิน สุนทรธนวัจน์",
+                                    "size": "sm",
+                                    "color": "#6A1B9A",
+                                    "wrap": true
+                                }
+                            ],
+                            "action": {
+                                "type": "uri",
+                                "uri": "https://youtube.com/shorts/knmK3KD_Kcw?si=0KOVEW_D_TIP1Xnb"
+                            }
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://img5.pic.in.th/file/secure-sv1/IMG_4613.gif",
+                            "size": "full",
+                            "aspectMode": "cover",
+                            "aspectRatio": "2.9:3",
+                            "animated": true
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#9370DB",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "วันนี้ใช้ชีวิตได้ดีแต่พรุ่งนี้ฉันจะทำให้ดีกว่าเดิม",
+                                    "weight": "bold",
+                                    "size": "md",
+                                    "color": "#4A148C",
+                                    "wrap": true
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำโดย : นตท.อภิมุข หนูเจริญ",
+                                    "size": "sm",
+                                    "color": "#6A1B9A",
+                                    "wrap": true
+                                }
+                            ],
+                            "action": {
+                                "type": "uri",
+                                "uri": "https://youtu.be/T5YjPLNnpeA?si=U3jWUbYoynHMBvvw"
+                            }
+                        }
+                    }
+                ]
+            }
+        };
+
+        function displayMessage(id) {
+            document.querySelectorAll('.msg').forEach(el => el.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        async function main() {
+            displayMessage('loadingMsg');
+            
+            try {
+                // เริ่มต้น LIFF
+                await liff.init({ liffId: "2008925123-AA3KhR90" });  
+
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                    return;
+                }
+                
+                if (!liff.isApiAvailable("shareTargetPicker")) {
+                    throw new Error("API shareTargetPicker ไม่รองรับ (โปรดเปิดในแอป LINE)");
+                }
+
+                document.getElementById("loadingMsg").style.display = "none";
+
+                // แชร์ Flex Message
+                const result = await liff.shareTargetPicker([flexMessage]);
+                
+                if (result) {
+                    displayMessage('successMsg');
+                    setTimeout(() => liff.closeWindow(), 2000);
+                } else {
+                    liff.closeWindow();
+                }
+
+            } catch (err) {
+                console.error("Share Error:", err);
+                const errorMsgElement = document.getElementById('errorMsg');
+                errorMsgElement.innerHTML = `❌ เกิดข้อผิดพลาดในการแชร์: <br> ${err.message || 'ไม่ทราบสาเหตุ'}`;
+                displayMessage('errorMsg'); 
+                setTimeout(() => liff.closeWindow(), 5000); 
+            }
+        }
+
+        main();
+    </script>
+</body>
+</html>
